@@ -21,6 +21,9 @@ export OMNI_USER_PATH=/root/autodl-tmp/isaac-user
 python -m pip install --no-cache-dir torch==2.7.0 torchvision==0.22.0 \
     -f https://mirrors.aliyun.com/pytorch-wheels/cu128/
 
+python -m pip install torch==2.7.0 torchvision==0.22.0 \
+    --index-url https://mirrors.nju.edu.cn/pytorch/whl/cu128
+
 python -m pip install --no-cache-dir "isaacsim[all,extscache]==5.1.0" \
     --extra-index-url https://pypi.nvidia.com
 
