@@ -17,19 +17,22 @@ export OMNI_USER_PATH=/root/autodl-tmp/isaac-user
 
 随后在这个新环境中安装 PyTorch、Isaac Sim 与 Isaac Lab。安装时保留 --no-cache-dir：
 
-
-python -m pip install --no-cache-dir torch==2.7.0 torchvision==0.22.0 \
-    -f https://mirrors.aliyun.com/pytorch-wheels/cu128/
-
 python -m pip install torch==2.7.0 torchvision==0.22.0 \
     --index-url https://mirrors.nju.edu.cn/pytorch/whl/cu128
 
-python -m pip install --no-cache-dir "isaacsim[all,extscache]==5.1.0" \
+python -m pip install "isaacsim[all,extscache]==5.1.0" \
     --extra-index-url https://pypi.nvidia.com
 
 cd /root/autodl-tmp
 git clone --branch v2.3.2 --depth 1 https://github.com/isaac-sim/IsaacLab.git
-cd IsaacLab
-./isaaclab.sh --install rsl-rl
+
+python -m pip install -e /root/autodl-tmp/IsaacLab/source/isaaclab \
+  -e /root/autodl-tmp/IsaacLab/source/isaaclab_assets \
+  -e /root/autodl-tmp/IsaacLab/source/isaaclab_tasks \
+  -e /root/autodl-tmp/IsaacLab/source/isaaclab_rl \
+  -e source/badmintonlab_game \
+  --no-build-isolation
 
 git config --global url."git@github.com:".insteadOf "https://github.com/"
+
+pip install "setuptools==80.10.2"
