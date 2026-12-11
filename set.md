@@ -26,6 +26,8 @@ python -m pip install "isaacsim[all,extscache]==5.1.0" \
 cd /root/autodl-tmp
 git clone --branch v2.3.2 --depth 1 https://github.com/isaac-sim/IsaacLab.git
 
+pip install "setuptools==80.10.2"
+
 python -m pip install -e /root/autodl-tmp/IsaacLab/source/isaaclab \
   -e /root/autodl-tmp/IsaacLab/source/isaaclab_assets \
   -e /root/autodl-tmp/IsaacLab/source/isaaclab_tasks \
@@ -35,4 +37,4 @@ python -m pip install -e /root/autodl-tmp/IsaacLab/source/isaaclab \
 
 git config --global url."git@github.com:".insteadOf "https://github.com/"
 
-pip install "setuptools==80.10.2"
+
